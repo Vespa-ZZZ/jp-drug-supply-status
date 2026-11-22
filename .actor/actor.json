@@ -1,0 +1,14 @@
+{
+    "actorSpecification": 1,
+    "name": "jp-drug-supply-status",
+    "title": "Japan Drug Supply Status — Shortages by YJ Code (MHLW)",
+    "description": "Limited shipment, supply suspension and recovery of prescription drugs in Japan from the MHLW supply-status list. Look up YJ codes or ingredients, or monitor changes.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "output": "./output_schema.json"
+}

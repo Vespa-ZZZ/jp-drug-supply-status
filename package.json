@@ -1,0 +1,18 @@
+{
+  "name": "jp-drug-supply-status",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Supply status (limited shipment, suspension, recovery) of prescription drugs in Japan from the MHLW list, by YJ code.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/mhlw.test.js"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "apify": "^3.8.0",
+    "cheerio": "^1.2.0",
+    "exceljs": "^4.4.0"
+  }
+}

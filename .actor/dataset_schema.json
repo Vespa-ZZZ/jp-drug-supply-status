@@ -1,0 +1,32 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["yjCode", "productNameJa", "ingredientNameJa", "strengthJa", "manufacturerJa", "shipmentStatus", "shipmentStatusJa", "shipmentVolume", "reason", "resolutionOutlookJa", "resolutionNoteJa", "shipmentStatusUpdatedDate", "changeType", "previousShipmentStatusJa", "publicationDate"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "yjCode": { "label": "YJ code" },
+                    "productNameJa": { "label": "Product" },
+                    "ingredientNameJa": { "label": "Ingredient" },
+                    "strengthJa": { "label": "Strength" },
+                    "manufacturerJa": { "label": "Marketing authorisation holder" },
+                    "shipmentStatus": { "label": "Status" },
+                    "shipmentStatusJa": { "label": "Status (JA)" },
+                    "shipmentVolume": { "label": "Volume" },
+                    "reason": { "label": "Reason" },
+                    "resolutionOutlookJa": { "label": "Outlook" },
+                    "resolutionNoteJa": { "label": "Outlook note" },
+                    "shipmentStatusUpdatedDate": { "label": "Status updated", "format": "date" },
+                    "changeType": { "label": "Change" },
+                    "previousShipmentStatusJa": { "label": "Previous status" },
+                    "publicationDate": { "label": "MHLW file date", "format": "date" }
+                }
+            }
+        }
+    }
+}

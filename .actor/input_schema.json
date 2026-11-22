@@ -1,0 +1,94 @@
+{
+    "title": "Japan drug supply status",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "yjCodes": {
+            "title": "YJ codes",
+            "type": "array",
+            "description": "12-character YJ codes (個別医薬品コード) of the products you want, e.g. your formulary. Medical gases use codes of the form X00110. Leave empty to search the whole list (about 16,000 products).",
+            "editor": "stringList",
+            "prefill": [
+                "4419002B1033",
+                "631301AS1024"
+            ],
+            "maxItems": 2000
+        },
+        "keywords": {
+            "title": "Ingredient or product name contains",
+            "type": "array",
+            "description": "Japanese ingredient or product names (成分名・品名). Full-width and half-width characters are treated alike, e.g. アセトアミノフェン, アモキシシリン.",
+            "editor": "stringList"
+        },
+        "shipmentStatuses": {
+            "title": "Shipment status",
+            "type": "array",
+            "description": "Report only products with these shipment statuses: normal (通常出荷), limited (限定出荷), suspended (供給停止). Empty = all. In monitoring mode this applies to newly seen products only; later changes of a watched product (for example back to normal) are always reported.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "normal",
+                    "limited",
+                    "suspended"
+                ],
+                "enumTitles": [
+                    "Normal shipment (通常出荷)",
+                    "Limited shipment (限定出荷)",
+                    "Supply suspended (供給停止)"
+                ]
+            },
+            "prefill": [
+                "limited",
+                "suspended"
+            ]
+        },
+        "drugCategories": {
+            "title": "Drug category",
+            "type": "array",
+            "description": "internal (内用薬), external (外用薬), injection (注射薬). Empty = all.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "internal",
+                    "external",
+                    "injection"
+                ],
+                "enumTitles": [
+                    "Internal use (内用薬)",
+                    "External use (外用薬)",
+                    "Injection (注射薬)"
+                ]
+            }
+        },
+        "onlyUpdatedInLatest": {
+            "title": "Only products updated in the latest MHLW release",
+            "type": "boolean",
+            "description": "Keep only rows MHLW marks as \"New\" (updated in the latest file). Cannot be combined with monitoring mode.",
+            "default": false
+        },
+        "onlyNew": {
+            "title": "Monitoring mode (only new and changed products)",
+            "type": "boolean",
+            "description": "Compare with the previous run that used the same state key and output only products that are new or whose status, outlook or dates changed. Each changed row carries changeType and the previous shipment status. Schedule it daily or weekly.",
+            "default": false
+        },
+        "stateKey": {
+            "title": "State key",
+            "type": "string",
+            "description": "Name of the saved state for monitoring mode. Use different keys for different watch lists. Letters, digits, - and _ only. Do not run two monitors with the same key at the same time.",
+            "default": "default",
+            "editor": "textfield",
+            "pattern": "^[a-zA-Z0-9_-]{1,50}$"
+        },
+        "maxItems": {
+            "title": "Max rows",
+            "type": "integer",
+            "description": "Maximum number of rows to output in one run.",
+            "minimum": 1,
+            "maximum": 50000,
+            "default": 1000
+        }
+    }
+}
