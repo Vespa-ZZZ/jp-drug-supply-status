@@ -1,5 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { createHash } from 'node:crypto';
+import { pushDataWithinLimit } from './charging.js';
 import {
     DRUG_CATEGORIES, HOST, YJ_PATTERN, PAGE_URL, SHIPMENT_STATUSES, SOURCE,
     fingerprintOf, normalizeForSearch, parseWorkbook, publicationDateOf, sanitize, workbookLink,
@@ -160,7 +161,7 @@ export async function run({ actor, log, fetchImpl = fetch, sleep = delay, now = 
         }
         for (let i = 0; i < out.length; i += BATCH) {
             const batch = out.slice(i, i + BATCH);
-            const res = await actor.pushData(batch);
+            const res = await pushDataWithinLimit(actor, batch);
             let stored = batch.length;
             if (res?.eventChargeLimitReached) {
                 limitReached = true;

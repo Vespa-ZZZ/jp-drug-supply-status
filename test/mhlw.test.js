@@ -291,3 +291,25 @@ test('review round 3: old NHI dates, file-name date required, phone boundaries',
     assert.equal(redactContacts('+81 (0)3-1234-5678'), '[phone removed]');
     assert.equal(redactContacts('2027年11月、出荷再開予定（0.5%製剤）'), '2027年11月、出荷再開予定（0.5%製剤）');
 });
+
+test('prechecks the dataset item budget and allows non-PPE output', async () => {
+    for (const [isPayPerEvent, budget] of [[true, 1], [true, 0], [false, 0]]) {
+        const configureActor = (actor, records) => {
+            actor.getChargingManager = () => ({
+                getPricingInfo: () => ({ isPayPerEvent }),
+                calculateMaxEventChargeCountWithinLimit(event) {
+                    assert.equal(event, 'apify-default-dataset-item');
+                    return budget - records.length;
+                },
+            });
+        };
+        const input = { yjCodes: ['4419002B1033', '631301AS1024'] };
+        const actor = fakeActor(input);
+        configureActor(actor, actor.records);
+        await exec(input, { actor });
+        assert.deepEqual(actor.lifecycle, ['init', 'exit']);
+        assert.equal(actor.records.length, isPayPerEvent ? budget : 2);
+        assert.equal(actor.values.RUN_SUMMARY.pushed, actor.records.length);
+        assert.equal(actor.values.RUN_SUMMARY.stopReason, isPayPerEvent ? 'spendingLimit' : null);
+    }
+});
